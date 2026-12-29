@@ -1,0 +1,7 @@
+*
+!gymfrog/
+!gymfrog/**
+!examples/
+!examples/**
+**/__pycache__/
+**/*.pyc

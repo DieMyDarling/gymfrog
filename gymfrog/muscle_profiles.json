@@ -1,0 +1,755 @@
+{
+  "model_version": "muscle-participation-v2",
+  "reviewed_on": "2026-11-15",
+  "muscles": {
+    "chest": "Грудные",
+    "triceps": "Трицепсы",
+    "front_delts": "Передние дельты",
+    "side_delts": "Средние дельты",
+    "rear_delts": "Задние дельты",
+    "serratus": "Передние зубчатые",
+    "abs": "Пресс и косые",
+    "glutes": "Большие ягодичные",
+    "hip_abductors": "Средние и малые ягодичные",
+    "quads": "Квадрицепсы",
+    "hamstrings": "Задняя поверхность бедра",
+    "adductors": "Приводящие бедра",
+    "iliopsoas": "Подвздошно-поясничные",
+    "calves": "Икроножные и камбаловидные",
+    "spinal_erectors": "Разгибатели спины",
+    "lats": "Широчайшие",
+    "mid_back": "Ромбовидные и средняя трапеция",
+    "upper_traps": "Верхняя трапеция",
+    "lower_traps": "Нижняя трапеция",
+    "biceps": "Бицепсы",
+    "brachialis": "Плечевые мышцы (брахиалис)",
+    "brachioradialis": "Плечелучевые мышцы",
+    "grip": "Сгибатели пальцев и стабилизаторы запястья",
+    "rotator_cuff": "Вращательная манжета плеча"
+  },
+  "profiles": {
+    "ex-01": {
+      "variant": "Попеременное сгибание рук стоя, ладони вверх",
+      "primary": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary": [
+        "brachioradialis"
+      ],
+      "stabilizer": [
+        "abs",
+        "front_delts",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+      ],
+      "notes": "Попеременный режим не удваивает число подходов в карте мышц."
+    },
+    "ex-02": {
+      "variant": "Попеременное сгибание рук стоя нейтральным хватом",
+      "primary": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary": [
+        "brachioradialis"
+      ],
+      "stabilizer": [
+        "abs",
+        "front_delts",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+        "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/"
+      ],
+      "notes": "Нейтральный хват меняет механику. Карта не утверждает, что плечелучевая мышца всегда работает сильнее, чем при хвате ладонями вверх."
+    },
+    "ex-03": {
+      "variant": "Одновременное сгибание рук стоя, ладони вверх",
+      "primary": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary": [
+        "brachioradialis"
+      ],
+      "stabilizer": [
+        "abs",
+        "front_delts",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+      ],
+      "notes": "Плечо остаётся возле корпуса; подъём локтей вперёд меняет движение."
+    },
+    "ex-04": {
+      "variant": "Одновременное сгибание рук стоя нейтральным хватом",
+      "primary": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary": [
+        "brachioradialis"
+      ],
+      "stabilizer": [
+        "abs",
+        "front_delts",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+        "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/"
+      ],
+      "notes": "Роли сгибателей локтя те же, что в обычном подъёме. Точных универсальных долей для разных хватов нет."
+    },
+    "ex-05": {
+      "variant": "Сидя, плечо рабочей руки опирается на внутреннюю поверхность бедра",
+      "primary": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary": [
+        "brachioradialis"
+      ],
+      "stabilizer": [
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+      ],
+      "notes": "Опора уменьшает требования к удержанию плеча; это не означает полного выключения других мышц."
+    },
+    "ex-06": {
+      "variant": "Лёжа спиной на наклонной скамье, руки свободно опущены по сторонам",
+      "primary": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary": [
+        "brachioradialis"
+      ],
+      "stabilizer": [
+        "front_delts",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/24150552/"
+      ],
+      "notes": "Для этого названия выбран вариант с наклонной спинкой и свободно опущенными руками. Сгибаются локти, плечи сохраняют положение; это не подъём рук перед собой."
+    },
+    "ex-07": {
+      "variant": "Стоя, разгибание одной руки с гантелью над головой",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/74/triceps-extension/"
+      ],
+      "notes": "Плечо удерживается над головой. Длинная головка трицепса пересекает плечевой сустав; отдельные головки не оцениваются численно."
+    },
+    "ex-08": {
+      "variant": "Стоя, разгибание рук над головой с одной гантелью в двух руках",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/74/triceps-extension/"
+      ],
+      "notes": "Это вариант из-за головы; вариант лёжа выделен отдельно."
+    },
+    "ex-09": {
+      "variant": "Лёжа на горизонтальной скамье, разгибание локтей с двумя гантелями",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "front_delts",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/74/triceps-extension/"
+      ],
+      "notes": "Движение в локтях, плечи удерживаются над корпусом. Карта для варианта лёжа — анатомический перенос, не измерение из исследования стоя."
+    },
+    "ex-10": {
+      "variant": "Разгибание локтя в наклоне, свободная рука опирается на бедро",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "rear_delts",
+        "abs",
+        "spinal_erectors",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/55/triceps-kickback/"
+      ],
+      "notes": "Плечо удерживается рядом с корпусом, не движется вслед за гантелью."
+    },
+    "ex-11": {
+      "variant": "Обычные отжимания от пола, руки примерно на ширине плеч",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delts",
+        "serratus"
+      ],
+      "stabilizer": [
+        "abs",
+        "glutes",
+        "quads",
+        "rotator_cuff"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
+      ],
+      "notes": "Пресс удерживает корпус; это не равно прямому сгибанию корпуса в скручивании."
+    },
+    "ex-13": {
+      "variant": "Жим двух гантелей стоя над головой, без толчка ногами",
+      "primary": [
+        "front_delts",
+        "side_delts"
+      ],
+      "secondary": [
+        "triceps",
+        "serratus",
+        "upper_traps",
+        "lower_traps"
+      ],
+      "stabilizer": [
+        "abs",
+        "glutes",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590897/",
+        "https://www.acefitness.org/certifiednews/images/article/pdfs/ACEShoulderStudy.pdf"
+      ],
+      "notes": "Лопатки вращаются при подъёме рук; жим с толчком ногами потребовал бы другой карты."
+    },
+    "ex-14": {
+      "variant": "Подъём гантелей в стороны стоя примерно до уровня плеч",
+      "primary": [
+        "side_delts"
+      ],
+      "secondary": [
+        "serratus",
+        "upper_traps",
+        "lower_traps"
+      ],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/certifiednews/images/article/pdfs/ACEShoulderStudy.pdf"
+      ],
+      "notes": "Надостная мышца манжеты также помогает отведению; в укрупнённой карте вся манжета показана одной группой стабилизации."
+    },
+    "ex-15": {
+      "variant": "Жим Арнольда сидя с опорой спины и разворотом ладоней",
+      "primary": [
+        "front_delts",
+        "side_delts"
+      ],
+      "secondary": [
+        "triceps",
+        "serratus",
+        "upper_traps",
+        "lower_traps"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590897/"
+      ],
+      "notes": "Качественная карта по движениям суставов. Нет утверждения, что этот жим эффективнее обычного или изолирует все пучки дельт."
+    },
+    "ex-16": {
+      "variant": "Подъём двух гантелей перед собой стоя до уровня плеч",
+      "primary": [
+        "front_delts"
+      ],
+      "secondary": [
+        "chest",
+        "serratus"
+      ],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/certifiednews/images/article/pdfs/ACEShoulderStudy.pdf"
+      ],
+      "notes": "В помощи участвует прежде всего ключичная часть грудной; грудные пока отображаются общей группой."
+    },
+    "ex-17": {
+      "variant": "Жим двух гантелей на горизонтальной скамье",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "mid_back",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590897/"
+      ],
+      "notes": "Лопатки и плечевой сустав удерживают устойчивое положение; карта не предсказывает результат по весу гантелей."
+    },
+    "ex-18": {
+      "variant": "Жим двух гантелей на скамье с наклоном вверх около 30°",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "mid_back",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590897/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/"
+      ],
+      "notes": "Наклон меняет региональный акцент грудных. Они считаются общей группой; точные доли верхней и нижней частей не выдумываются."
+    },
+    "ex-20": {
+      "variant": "Жим гантелей близко друг к другу нейтральным хватом, локти возле корпуса",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "mid_back",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590897/"
+      ],
+      "notes": "Карта следует сгибанию/разгибанию локтей и движению плеча. Узкий хват не выключает грудные и не создаёт отдельную «внутреннюю грудь»."
+    },
+    "ex-21": {
+      "variant": "Разведение двух гантелей на горизонтальной скамье, локти слегка согнуты",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": [
+        "biceps",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+      ],
+      "notes": "Угол в локтях почти постоянен: бицепс удерживает его, трицепс не получает роль основного разгибателя как в жиме."
+    },
+    "ex-22": {
+      "variant": "Разведение двух гантелей на скамье с наклоном вверх около 30°",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": [
+        "biceps",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/"
+      ],
+      "notes": "Региональный акцент меняется, но грудные считаются общей группой. Данные жима дают контекст угла, не прямое измерение разведения."
+    },
+    "ex-24": {
+      "variant": "Пуловер с одной гантелью, спина вдоль скамьи, локти слегка согнуты",
+      "primary": [
+        "chest",
+        "lats"
+      ],
+      "secondary": [
+        "triceps"
+      ],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/21975179/"
+      ],
+      "notes": "Грудные и широчайшие участвуют в движении. Исследование со штангой не задаёт их точное соотношение для гантели; трицепс помогает длинной головкой."
+    },
+    "ex-25": {
+      "variant": "Тяга двух гантелей в наклоне без опоры, локти близко к корпусу",
+      "primary": [
+        "lats",
+        "mid_back"
+      ],
+      "secondary": [
+        "biceps",
+        "brachialis",
+        "brachioradialis",
+        "rear_delts",
+        "lower_traps"
+      ],
+      "stabilizer": [
+        "abs",
+        "spinal_erectors",
+        "glutes",
+        "hamstrings",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.acefitness.org/continuing-education/certified/april-2018/6959/ace-sponsored-research-what-is-the-best-back-exercise/"
+      ],
+      "notes": "Разгибатели спины, ягодичные и задняя поверхность бедра удерживают наклон; это отдельная роль от движения плеча и локтя."
+    },
+    "ex-26": {
+      "variant": "Тяга одной гантели с опорой другой рукой и коленом на скамью",
+      "primary": [
+        "lats",
+        "mid_back"
+      ],
+      "secondary": [
+        "biceps",
+        "brachialis",
+        "brachioradialis",
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/"
+      ],
+      "notes": "Сохраняется защита корпуса от разворота. Опора уменьшает требования к удержанию наклона; отсутствие группы в карте не означает полного бездействия."
+    },
+    "ex-27": {
+      "variant": "Тяга двух гантелей в наклоне без опоры, локти разведены в стороны",
+      "primary": [
+        "mid_back",
+        "rear_delts"
+      ],
+      "secondary": [
+        "biceps",
+        "brachialis",
+        "brachioradialis",
+        "lats"
+      ],
+      "stabilizer": [
+        "abs",
+        "spinal_erectors",
+        "glutes",
+        "hamstrings",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/continuing-education/certified/april-2018/6959/ace-sponsored-research-what-is-the-best-back-exercise/",
+        "https://www.acefitness.org/certifiednews/images/article/pdfs/ACEShoulderStudy.pdf"
+      ],
+      "notes": "Разведённые локти увеличивают долю горизонтального отведения плеча; карта ролей качественная, без процентов активации."
+    },
+    "ex-28": {
+      "variant": "Разведение гантелей в наклоне без опоры, локти слегка согнуты",
+      "primary": [
+        "rear_delts",
+        "mid_back"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs",
+        "spinal_erectors",
+        "glutes",
+        "hamstrings",
+        "rotator_cuff",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.acefitness.org/certifiednews/images/article/pdfs/ACEShoulderStudy.pdf"
+      ],
+      "notes": "Плечи движутся в стороны, лопатки сближаются; локти не сгибаются как в тяге."
+    },
+    "ex-29": {
+      "variant": "Шраги стоя с гантелями вдоль тела, подъём плеч без вращения",
+      "primary": [
+        "upper_traps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "grip",
+        "abs"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+      ],
+      "notes": "Показана основная крупная группа; мышца, поднимающая лопатку, также участвует, но отдельно пока не оценивается."
+    },
+    "ex-31": {
+      "variant": "Приседания с двумя гантелями по бокам",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors"
+      ],
+      "stabilizer": [
+        "abs",
+        "spinal_erectors",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/31230110/"
+      ],
+      "notes": "Приводящие помогают в том числе большой приводящей. Вклад зависит от глубины и положения корпуса."
+    },
+    "ex-32": {
+      "variant": "Поочерёдные выпады вперёд с двумя гантелями по бокам",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors"
+      ],
+      "stabilizer": [
+        "hip_abductors",
+        "hamstrings",
+        "calves",
+        "abs",
+        "spinal_erectors",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ],
+      "notes": "Средние и малые ягодичные помогают удерживать таз. Длина шага и наклон корпуса меняют акцент; точные доли не задаются."
+    },
+    "ex-33": {
+      "variant": "Подъём на носки стоя с гантелями, колени почти прямые",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "quads",
+        "hip_abductors",
+        "abs",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ],
+      "notes": "Камбаловидная работает и при прямом колене; это не вариант сидя с согнутыми коленями."
+    },
+    "ex-34": {
+      "variant": "Наклон с двумя гантелями: таз назад, колени слегка согнуты и почти неподвижны",
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors"
+      ],
+      "stabilizer": [
+        "spinal_erectors",
+        "abs",
+        "lats",
+        "grip"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/33948095/"
+      ],
+      "notes": "В этом каталоге — тазобедренный наклон, близкий к румынской тяге. Это не классическая становая тяга с пола и не наклон с округлением поясницы."
+    },
+    "ex-35": {
+      "variant": "Бёрпи с одним отжиманием и небольшим прыжком вверх в каждом повторении",
+      "primary": [
+        "quads",
+        "glutes",
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delts",
+        "calves",
+        "iliopsoas",
+        "serratus"
+      ],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+        "https://www.acefitness.org/resources/pros/expert-articles/5744/15-minute-cardio-workout-using-nontraditional-equipment/"
+      ],
+      "notes": "Карта относится только к варианту с отжиманием и прыжком; один подход комплекса считается один раз. Вариант без них имеет другой состав работы."
+    },
+    "ex-36": {
+      "variant": "Подъём прямых ног лёжа, таз не отрывается от пола",
+      "primary": [
+        "iliopsoas"
+      ],
+      "secondary": [
+        "quads"
+      ],
+      "stabilizer": [
+        "abs"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/34455371/"
+      ],
+      "notes": "Подвздошно-поясничные сгибают бедро; из квадрицепса помогает прямая мышца бедра, остальные удерживают колено. Пресс контролирует таз, а не поднимает бедро напрямую."
+    },
+    "ex-37": {
+      "variant": "Короткое скручивание лёжа, ноги согнуты, таз остаётся на полу",
+      "primary": [
+        "abs"
+      ],
+      "secondary": [],
+      "stabilizer": [],
+      "sources": [
+        "https://www.acefitness.org/continuing-education/prosource/april-2014/3764/abs-abs-abs/"
+      ],
+      "notes": "Это подъём верхней части корпуса, не полный подъём в сед. Прямая мышца живота и косые показаны общей группой."
+    },
+    "ex-38": {
+      "variant": "Скалолаз в упоре на прямых руках с поочерёдным подтягиванием коленей",
+      "primary": [
+        "iliopsoas"
+      ],
+      "secondary": [
+        "quads",
+        "calves"
+      ],
+      "stabilizer": [
+        "abs",
+        "front_delts",
+        "triceps",
+        "serratus",
+        "rotator_cuff"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.acefitness.org/resources/everyone/exercise-library/258/mountain-climbers/"
+      ],
+      "notes": "Сгибатели бедра двигают ноги, плечевой пояс и пресс удерживают опору. Из квадрицепса в сгибании бедра участвует прямая мышца."
+    },
+    "ex-39": {
+      "variant": "Велосипед лёжа: скручивание корпуса к противоположному колену",
+      "primary": [
+        "abs"
+      ],
+      "secondary": [
+        "iliopsoas",
+        "quads"
+      ],
+      "stabilizer": [],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.acefitness.org/continuing-education/prosource/april-2014/3764/abs-abs-abs/"
+      ],
+      "notes": "Косые участвуют в повороте корпуса; подвздошно-поясничные и прямая мышца бедра — в движении ног. Это не отдельная мышца «нижнего пресса»."
+    },
+    "ex-41": {
+      "variant": "Планка на предплечьях и носках, корпус удерживается ровно",
+      "primary": [
+        "abs"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "glutes",
+        "quads",
+        "front_delts",
+        "serratus",
+        "rotator_cuff"
+      ],
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://www.acefitness.org/continuing-education/prosource/april-2014/3764/abs-abs-abs/"
+      ],
+      "notes": "Для планки удержание корпуса — основная задача пресса, поэтому его роль основная, хотя сокращение изометрическое. Секунды пока не влияют на баллы."
+    }
+  }
+}

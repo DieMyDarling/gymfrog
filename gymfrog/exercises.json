@@ -1,0 +1,218 @@
+{
+  "ex-01": {
+    "name": "Alternating dumbbell curl",
+    "ru": "Попеременный подъём на бицепс",
+    "mode": "per_side",
+    "measurement": "reps"
+  },
+  "ex-02": {
+    "name": "Alternating hammer curl",
+    "ru": "Попеременный молот",
+    "mode": "per_side",
+    "measurement": "reps"
+  },
+  "ex-03": {
+    "name": "Dumbbell curl",
+    "ru": "Подъём на бицепс",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-04": {
+    "name": "Hammer curl",
+    "ru": "Молот",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-05": {
+    "name": "Concentration curl",
+    "ru": "Концентрированный подъём на бицепс",
+    "mode": "per_side",
+    "measurement": "reps"
+  },
+  "ex-06": {
+    "name": "Incline dumbbell curl",
+    "ru": "Подъём на бицепс лёжа",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-07": {
+    "name": "Single-arm overhead triceps extension",
+    "ru": "Жим гантели из-за головы одной рукой",
+    "mode": "per_side",
+    "measurement": "reps"
+  },
+  "ex-08": {
+    "name": "Overhead triceps extension",
+    "ru": "Французский жим",
+    "mode": "single",
+    "measurement": "reps"
+  },
+  "ex-09": {
+    "name": "Lying dumbbell triceps extension",
+    "ru": "Французский жим лёжа",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-10": {
+    "name": "Triceps kickback",
+    "ru": "Разгибание руки в наклоне",
+    "mode": "per_side",
+    "measurement": "reps"
+  },
+  "ex-11": {
+    "name": "Push-up",
+    "ru": "Отжимания",
+    "mode": "bodyweight",
+    "measurement": "reps"
+  },
+  "ex-13": {
+    "name": "Overhead dumbbell press",
+    "ru": "Жим над головой",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-14": {
+    "name": "Lateral raise",
+    "ru": "Разведение в стороны",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-15": {
+    "name": "Arnold press",
+    "ru": "Жим Арнольда",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-16": {
+    "name": "Front raise",
+    "ru": "Подъём перед собой",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-17": {
+    "name": "Dumbbell bench press",
+    "ru": "Жим лёжа на скамье",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-18": {
+    "name": "Incline dumbbell press",
+    "ru": "Жим на скамье с наклоном вверх",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-20": {
+    "name": "Close-grip dumbbell press",
+    "ru": "Жим лёжа узким хватом",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-21": {
+    "name": "Dumbbell fly",
+    "ru": "Разведение лёжа на скамье",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-22": {
+    "name": "Incline dumbbell fly",
+    "ru": "Разведение на скамье с наклоном вверх",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-24": {
+    "name": "Dumbbell pullover",
+    "ru": "Пуловер",
+    "mode": "single",
+    "measurement": "reps"
+  },
+  "ex-25": {
+    "name": "Bent-over dumbbell row",
+    "ru": "Тяга в наклоне",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-26": {
+    "name": "Bench-supported dumbbell row",
+    "ru": "Тяга в наклоне на скамье",
+    "mode": "per_side",
+    "measurement": "reps"
+  },
+  "ex-27": {
+    "name": "Wide-elbow dumbbell row",
+    "ru": "Широкая тяга в наклоне",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-28": {
+    "name": "Bent-over reverse fly",
+    "ru": "Разведение в наклоне",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-29": {
+    "name": "Dumbbell shrug",
+    "ru": "Шраги",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-31": {
+    "name": "Dumbbell squat",
+    "ru": "Приседания",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-32": {
+    "name": "Forward lunge",
+    "ru": "Выпады",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-33": {
+    "name": "Standing calf raise",
+    "ru": "Подъём на носки",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-34": {
+    "name": "Dumbbell Romanian deadlift",
+    "ru": "Мёртвая тяга",
+    "mode": "pair",
+    "measurement": "reps"
+  },
+  "ex-35": {
+    "name": "Burpee",
+    "ru": "Бёрпи",
+    "mode": "bodyweight",
+    "measurement": "reps"
+  },
+  "ex-36": {
+    "name": "Lying leg raise",
+    "ru": "Подъём ног лёжа",
+    "mode": "bodyweight",
+    "measurement": "reps"
+  },
+  "ex-37": {
+    "name": "Crunch",
+    "ru": "Скручивания",
+    "mode": "bodyweight",
+    "measurement": "reps"
+  },
+  "ex-38": {
+    "name": "Mountain climber",
+    "ru": "Скалолаз",
+    "mode": "bodyweight",
+    "measurement": "reps"
+  },
+  "ex-39": {
+    "name": "Bicycle crunch",
+    "ru": "Велосипед",
+    "mode": "bodyweight",
+    "measurement": "reps"
+  },
+  "ex-41": {
+    "name": "Forearm plank",
+    "ru": "Планка",
+    "mode": "bodyweight",
+    "measurement": "time"
+  }
+}

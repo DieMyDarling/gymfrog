@@ -1,0 +1,15 @@
+{
+  "name": "Full body",
+  "mass_kg": 65, "age": 29, "height_cm": 168, "sex": "female",
+  "activity": "strength", "duration_s": 900,
+  "sets": [
+    {"id": "ex-31", "kg": 6, "reps": 12},
+    {"id": "ex-31", "kg": 8, "reps": 10, "effort": "hard"},
+    {"id": "ex-25", "kg": 8, "reps": 12},
+    {"id": "ex-25", "kg": 8, "reps": 10},
+    {"id": "ex-17", "kg": 6, "reps": 12},
+    {"id": "ex-17", "kg": 6, "reps": 10},
+    {"id": "ex-41", "seconds": 30},
+    {"id": "ex-41", "seconds": 25}
+  ]
+}

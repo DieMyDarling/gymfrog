@@ -1,0 +1,8 @@
+services:
+  gymfrog:
+    build: .
+    network_mode: none
+    read_only: true
+    volumes:
+      - ./out:/work/out
+      - ./examples:/work/examples:ro

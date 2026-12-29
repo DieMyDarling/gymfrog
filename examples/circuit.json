@@ -1,0 +1,15 @@
+{
+  "name": "Three rounds",
+  "activity": "circuit", "mass_kg": 80, "age": 42, "duration_s": 720,
+  "sets": [
+    {"id": "ex-01", "kg": 5, "reps": 8},
+    {"id": "ex-11", "reps": 10},
+    {"id": "ex-41", "seconds": 30},
+    {"id": "ex-01", "kg": 5, "reps": 7},
+    {"id": "ex-11", "reps": 9},
+    {"id": "ex-41", "seconds": 25},
+    {"id": "ex-01", "kg": 4, "reps": 7},
+    {"id": "ex-11", "reps": 8},
+    {"id": "ex-41", "seconds": 20}
+  ]
+}

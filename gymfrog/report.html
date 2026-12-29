@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymFrog · Workout report</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f8f6ff;background:#15131e;font:16px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,93%);margin:0 auto;padding:32px 0}
+header,.line,.metric,button,.barrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:26px}
+.brand{font-weight:750;font-size:23px;letter-spacing:-.7px;display:flex;gap:12px;align-items:center}
+img{width:53px;height:53px;object-fit:cover;border-radius:50%;border:2px solid #ffc765}
+button{color:inherit;cursor:pointer;background:transparent;font:inherit;border:1px solid #49445c;border-radius:12px;padding:8px 14px;text-align:left}
+button:hover{background:#383149}
+button:focus-visible{outline:3px solid #ffc765}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.3vw,54px);line-height:1.12;letter-spacing:-.04em;overflow-wrap:anywhere}
+h2{font-size:21px;letter-spacing:-.5px}
+small,.muted{color:#bbb6ce;font-size:15px}
+.metrics,.panels{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 16px;gap:15px}
+.metric{padding:18px 22px;align-items:start;flex-direction:column;gap:6px;border-radius:18px;background:#282536}
+.metric strong{font-size:31px;letter-spacing:-1px;line-height:1.2}
+.metric:first-child{background:#f9c65e;color:#292036}
+.metric:first-child small{color:#433026}
+.panels{grid-template-columns:1fr 1.15fr;margin-top:12px}
+article{background:#211e2e;border:1px solid #353044;padding:24px;border-radius:22px;min-width:0}
+#exercises{display:grid;gap:8px;margin-top:19px}
+#exercises button{width:100%;padding:12px 15px;border-color:#393548;flex-wrap:wrap;gap:3px 8px}
+#exercises b{font-size:16px}
+#exercises small{display:block;width:100%;font-size:14px}
+button[aria-pressed=true]{background:#42355d;border-color:#b990ff!important;color:#eee1ff}
+#exercises span{color:#ffd27c;font-weight:600;white-space:nowrap}
+#all{font-size:14px}
+#bars{margin-top:20px;display:grid;gap:17px}
+.barrow{display:grid;grid-template-columns:86px minmax(30px,1fr) 76px;gap:14px}
+.barrow b{text-align:right}
+.track{height:13px;border-radius:4px;background:#373247}
+.fill{display:block;border-radius:4px;background:#be9aff;height:100%}
+.barrow:first-child .fill{background:#f9c65e}
+#basis{font-size:14px;max-width:52%}
+#scope{margin-top:7px;overflow-wrap:anywhere}
+footer{padding:2px 3px 0}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}.metric{padding:14px}.metric strong{font-size:25px}article{padding:17px}.barrow{gap:7px;grid-template-columns:74px 1fr 66px;font-size:14px}.line{flex-wrap:wrap}#basis{max-width:100%}main{padding-top:16px}header{margin-bottom:16px}}
+</style>
+<main>
+<header><div class="brand"><img alt="" src="data:image/jpeg;base64,@@ICON@@">GymFrog</div><button id="lang">Русский</button></header>
+<h1 id="name"></h1>
+<div class="metrics" id="metrics"></div>
+<div class="panels">
+<article><div class="line"><h2 id="sets"></h2><button id="all"></button></div><div id="exercises"></div></article>
+<article aria-live="polite"><div class="line"><h2 id="groups"></h2><button id="basis"></button></div>
+<p class="muted" id="scope"></p><div id="bars"></div></article>
+</div>
+<footer class="muted" id="note"></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const byId = id => document.getElementById(id);
+const report = JSON.parse(byId('data').textContent);
+const {summary, energy, exercises} = report;
+const totals = summary.movement_totals;
+let ru = false, selected = null, metric = totals.combined ? 0 : 2;
+const t = (en, russian) => ru ? russian : en;
+const format = value => value == null ? '—' : value.toLocaleString(t('en-US','ru-RU'),{maximumFractionDigits:2});
+function add(parent, tag, content, className = '') {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = content;
+  parent.append(node);
+  return node;
+}
+function renderChart() {
+  const units = [t('kg·reps','кг·повт.'),t('kg·reps','кг·повт.'),t('points','баллы')];
+  const options = [t('Modeled volume','Расчётный объём'),t('Dumbbells only','Только гантели'),t('Participation','Участие')];
+  const key = ['modeled_kg_reps','allocated_kg','score'][metric];
+  byId('basis').textContent = options[metric] + ' ⇄';
+  byId('basis').title = t('Switch measure','Изменить показатель');
+  byId('all').setAttribute('aria-pressed',selected === null);
+  for (const [index, button] of [...byId('exercises').children].entries()) {
+    button.setAttribute('aria-pressed', exercises[index] === selected);
+  }
+  const scope = selected ? t(selected.name,selected.ru) : t('Whole session','Вся тренировка');
+  byId('scope').textContent = scope + ' · ' + units[metric];
+  const bars = byId('bars');
+  bars.replaceChildren();
+  const rows = [...(selected || summary).regions].sort((a,b) => b[key] - a[key]);
+  const max = rows[0][key];
+  if (!max) {
+    add(bars,'p',t('No weighted volume here. Switch to participation for timed or unweighted sets.','Здесь нет весового объёма. Выбери «Участие» для удержаний и упражнений без веса.'));
+    return;
+  }
+  for(const row of rows) {
+    const line = add(bars,'div','','barrow');
+    add(line,'span',t(report.region_names[row.name],row.name));
+    const track = add(line,'div','','track');
+    add(track,'span','','fill').style.width = (100 * row[key] / max) + '%';
+    add(line,'b',format(row[key]));
+  }
+}
+function select(row) {
+  selected = row;
+  const rows = (row || summary).regions;
+  if (!rows.some(r => r.modeled_kg_reps)) metric = 2;
+  else if (metric === 2) metric = 0;
+  renderChart();
+}
+function render() {
+  document.documentElement.lang = t('en','ru');
+  byId('name').textContent = report.name;
+  byId('lang').textContent = t('Русский','English');
+  byId('sets').textContent = t('Exercises','Упражнения');
+  byId('all').textContent = t('All sets','Все подходы');
+  byId('groups').textContent = t('Muscle groups','Группы мышц');
+  const metrics = byId('metrics');
+  metrics.replaceChildren();
+  const seconds = energy.duration_seconds;
+  const time = seconds ? Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0') : '—';
+  const unit = t('kg·reps','кг·повт.');
+  for(const [label, value] of [
+    [t('Modeled volume','Расчётный объём')+' · '+unit,format(totals.combined)],
+    [t('Dumbbells','Гантели')+' · '+unit,format(totals.external)],
+    [t('Session time','Длительность'),time],
+    [t('Est. active kcal','Активные ккал ≈'),format(energy.active_kcal)]
+  ]) {
+    const el = add(metrics,'div','','metric');
+    add(el,'small',label);
+    add(el,'strong',value);
+  }
+  const list = byId('exercises');
+  list.replaceChildren();
+  for (const row of exercises) {
+    const button = add(list,'button','');
+    add(button,'b',t(row.name,row.ru));
+    const suffix = row.measurement === 'time' ? t(' s',' с') : '';
+    const sum = row.sets.reduce((a,b) => a+b,0);
+    add(button,'span',format(sum)+suffix+(row.sets.length>1 ? ' = '+row.sets.join(' + ') : ''));
+    if (row.mode !== 'bodyweight') {
+      add(button,'small',row.weights.map(Number).map(format).join(' → ')+t(' kg per dumbbell',' кг на гантель'));
+    }
+    button.onclick = () => select(row === selected ? null : row);
+  }
+  byId('note').textContent = t('Select an exercise to isolate its contribution. ','Выбери упражнение, чтобы увидеть его вклад. ')+
+    (totals.body ? t('Squat body-mass estimate included in volume','Вклад массы тела в приседаниях')+' · '+format(totals.body)+' '+unit+'. ' : '')+
+    t('Bars show relative model estimates.','Полосы показывают относительные оценки модели.');
+  renderChart();
+}
+byId('lang').onclick = () => { ru = !ru; render(); };
+byId('all').onclick = () => select(null);
+byId('basis').onclick = () => { metric = (metric + 1) % 3; renderChart(); };
+render();
+</script>
+</html>

@@ -1,0 +1,28 @@
+name: Workout checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - name: Build all example reports
+        run: |
+          for f in examples/*.json; do
+            python -m gymfrog "$f" --out "out/$(basename "$f" .json)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.python }}
+          path: out/
+          if-no-files-found: error

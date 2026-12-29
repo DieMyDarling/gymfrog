@@ -1,0 +1,8 @@
+{
+  "name": "Core and push-ups",
+  "sets": [
+    {"id": "ex-11", "reps": 12},
+    {"id": "ex-37", "reps": 15},
+    {"id": "ex-41", "seconds": 35}
+  ]
+}

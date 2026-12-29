@@ -1,0 +1,1185 @@
+{
+  "name": "Full body",
+  "exercises": [
+    {
+      "exercise_id": "ex-31",
+      "name": "Dumbbell squat",
+      "measurement": "reps",
+      "sets": [
+        12,
+        10
+      ],
+      "ru": "Приседания",
+      "mode": "pair",
+      "weights": [
+        "6",
+        "8"
+      ],
+      "regions": [
+        {
+          "muscle_id": "region:Ноги",
+          "name": "Ноги",
+          "score": 2.0,
+          "allocated_kg": 140.31,
+          "modeled_kg_reps": 721.11,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": 1.0,
+          "unknown_sets": 1,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 2,
+          "secondary_sets": 0,
+          "stabilizer_sets": 0,
+          "primary_effort": 1.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Ягодицы",
+          "name": "Ягодицы",
+          "score": 2.0,
+          "allocated_kg": 93.54,
+          "modeled_kg_reps": 480.74,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": 1.0,
+          "unknown_sets": 1,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 2,
+          "secondary_sets": 0,
+          "stabilizer_sets": 0,
+          "primary_effort": 1.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Корпус",
+          "name": "Корпус",
+          "score": 0.5,
+          "allocated_kg": 23.38,
+          "modeled_kg_reps": 120.18,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": 0.25,
+          "unknown_sets": 1,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.25
+        },
+        {
+          "muscle_id": "region:Руки",
+          "name": "Руки",
+          "score": 0.5,
+          "allocated_kg": 23.38,
+          "modeled_kg_reps": 120.18,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": 0.25,
+          "unknown_sets": 1,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.25
+        },
+        {
+          "muscle_id": "region:Спина",
+          "name": "Спина",
+          "score": 0.5,
+          "allocated_kg": 23.38,
+          "modeled_kg_reps": 120.18,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": 0.25,
+          "unknown_sets": 1,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.25
+        }
+      ]
+    },
+    {
+      "exercise_id": "ex-25",
+      "name": "Bent-over dumbbell row",
+      "measurement": "reps",
+      "sets": [
+        12,
+        10
+      ],
+      "ru": "Тяга в наклоне",
+      "mode": "pair",
+      "weights": [
+        "8",
+        "8"
+      ],
+      "regions": [
+        {
+          "muscle_id": "region:Спина",
+          "name": "Спина",
+          "score": 2.0,
+          "allocated_kg": 161.33,
+          "modeled_kg_reps": 161.33,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 2,
+          "secondary_sets": 0,
+          "stabilizer_sets": 0,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Руки",
+          "name": "Руки",
+          "score": 1.0,
+          "allocated_kg": 102.67,
+          "modeled_kg_reps": 102.67,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 2,
+          "stabilizer_sets": 0,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Плечи",
+          "name": "Плечи",
+          "score": 1.0,
+          "allocated_kg": 44.0,
+          "modeled_kg_reps": 44.0,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 2,
+          "stabilizer_sets": 0,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Корпус",
+          "name": "Корпус",
+          "score": 0.5,
+          "allocated_kg": 14.67,
+          "modeled_kg_reps": 14.67,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Ноги",
+          "name": "Ноги",
+          "score": 0.5,
+          "allocated_kg": 14.67,
+          "modeled_kg_reps": 14.67,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Ягодицы",
+          "name": "Ягодицы",
+          "score": 0.5,
+          "allocated_kg": 14.67,
+          "modeled_kg_reps": 14.67,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        }
+      ]
+    },
+    {
+      "exercise_id": "ex-17",
+      "name": "Dumbbell bench press",
+      "measurement": "reps",
+      "sets": [
+        12,
+        10
+      ],
+      "ru": "Жим лёжа на скамье",
+      "mode": "pair",
+      "weights": [
+        "6",
+        "6"
+      ],
+      "regions": [
+        {
+          "muscle_id": "region:Грудь",
+          "name": "Грудь",
+          "score": 2.0,
+          "allocated_kg": 96.0,
+          "modeled_kg_reps": 96.0,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 2,
+          "secondary_sets": 0,
+          "stabilizer_sets": 0,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Плечи",
+          "name": "Плечи",
+          "score": 1.0,
+          "allocated_kg": 72.0,
+          "modeled_kg_reps": 72.0,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 2,
+          "stabilizer_sets": 0,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Руки",
+          "name": "Руки",
+          "score": 1.0,
+          "allocated_kg": 72.0,
+          "modeled_kg_reps": 72.0,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 2,
+          "stabilizer_sets": 0,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Спина",
+          "name": "Спина",
+          "score": 0.5,
+          "allocated_kg": 24.0,
+          "modeled_kg_reps": 24.0,
+          "rep_sets": [
+            12,
+            10
+          ],
+          "hold_sets": [],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 0,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        }
+      ]
+    },
+    {
+      "exercise_id": "ex-41",
+      "name": "Forearm plank",
+      "measurement": "time",
+      "sets": [
+        30,
+        25
+      ],
+      "ru": "Планка",
+      "mode": "bodyweight",
+      "weights": [
+        "0",
+        "0"
+      ],
+      "regions": [
+        {
+          "muscle_id": "region:Корпус",
+          "name": "Корпус",
+          "score": 2.0,
+          "allocated_kg": 0.0,
+          "modeled_kg_reps": 0.0,
+          "rep_sets": [],
+          "hold_sets": [
+            30,
+            25
+          ],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 55,
+          "bodyweight_reps": 0,
+          "primary_sets": 2,
+          "secondary_sets": 0,
+          "stabilizer_sets": 0,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Ноги",
+          "name": "Ноги",
+          "score": 0.5,
+          "allocated_kg": 0.0,
+          "modeled_kg_reps": 0.0,
+          "rep_sets": [],
+          "hold_sets": [
+            30,
+            25
+          ],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 55,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Плечи",
+          "name": "Плечи",
+          "score": 0.5,
+          "allocated_kg": 0.0,
+          "modeled_kg_reps": 0.0,
+          "rep_sets": [],
+          "hold_sets": [
+            30,
+            25
+          ],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 55,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        },
+        {
+          "muscle_id": "region:Ягодицы",
+          "name": "Ягодицы",
+          "score": 0.5,
+          "allocated_kg": 0.0,
+          "modeled_kg_reps": 0.0,
+          "rep_sets": [],
+          "hold_sets": [
+            30,
+            25
+          ],
+          "effort_score": null,
+          "unknown_sets": 2,
+          "hold_seconds": 55,
+          "bodyweight_reps": 0,
+          "primary_sets": 0,
+          "secondary_sets": 0,
+          "stabilizer_sets": 2,
+          "primary_effort": 0.0,
+          "secondary_effort": 0.0,
+          "stabilizer_effort": 0.0
+        }
+      ]
+    }
+  ],
+  "energy": {
+    "model_version": "fitness-load-energy-v1",
+    "reference": "2024 Adult Compendium, ages 19–59",
+    "source": "https://pacompendium.com/conditioning-exercise/",
+    "activity": "strength",
+    "category": {
+      "code": "02054",
+      "met": 3.5,
+      "name": "Силовая, несколько упражнений по 8–15 повторений"
+    },
+    "body_mass": {
+      "kg": 65
+    },
+    "duration_seconds": 900,
+    "duration_source": "timer",
+    "reason": null,
+    "active_kcal": 45.2,
+    "gross_kcal": 59.72,
+    "rest_method": "mifflin_st_jeor",
+    "energy_model": "met_gross_minus_predicted_rest_v1",
+    "resting_kcal_day": 1394.0,
+    "rest_source": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
+    "rest_kcal": 14.52
+  },
+  "summary": {
+    "model_version": "fitness-load-energy-v1",
+    "map_version": "muscle-participation-v2",
+    "planned": false,
+    "coverage": {
+      "mapped_exercises": 4,
+      "total_exercises": 4,
+      "mapped_sets": 8,
+      "total_sets": 8,
+      "assessed_sets": 1
+    },
+    "sources": {
+      "unknown": 7,
+      "self_report": 1
+    },
+    "unmapped_exercise_ids": [],
+    "muscles": [
+      {
+        "muscle_id": "glutes",
+        "name": "Большие ягодичные",
+        "score": 3.0,
+        "effort_score": 1.0,
+        "unknown_sets": 5,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 4,
+        "primary_effort": 1.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 108.21,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "abs",
+        "name": "Пресс и косые",
+        "score": 3.0,
+        "effort_score": 0.25,
+        "unknown_sets": 5,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 4,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.25,
+        "allocated_kg": 38.05,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "quads",
+        "name": "Квадрицепсы",
+        "score": 2.5,
+        "effort_score": 1.0,
+        "unknown_sets": 3,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 2,
+        "primary_effort": 1.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 93.54,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "mid_back",
+        "name": "Ромбовидные и средняя трапеция",
+        "score": 2.5,
+        "effort_score": null,
+        "unknown_sets": 4,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 2,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 82.67,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "chest",
+        "name": "Грудные",
+        "score": 2.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 96.0,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "lats",
+        "name": "Широчайшие",
+        "score": 2.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 58.67,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "rotator_cuff",
+        "name": "Вращательная манжета плеча",
+        "score": 1.5,
+        "effort_score": null,
+        "unknown_sets": 6,
+        "primary_sets": 0,
+        "secondary_sets": 0,
+        "stabilizer_sets": 6,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 38.67,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "front_delts",
+        "name": "Передние дельты",
+        "score": 1.5,
+        "effort_score": null,
+        "unknown_sets": 4,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 2,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 48.0,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "grip",
+        "name": "Сгибатели пальцев и стабилизаторы запястья",
+        "score": 1.5,
+        "effort_score": 0.25,
+        "unknown_sets": 5,
+        "primary_sets": 0,
+        "secondary_sets": 0,
+        "stabilizer_sets": 6,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.25,
+        "allocated_kg": 62.05,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "biceps",
+        "name": "Бицепсы",
+        "score": 1.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 29.33,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "rear_delts",
+        "name": "Задние дельты",
+        "score": 1.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 29.33,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "lower_traps",
+        "name": "Нижняя трапеция",
+        "score": 1.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 29.33,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "brachialis",
+        "name": "Плечевые мышцы (брахиалис)",
+        "score": 1.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 29.33,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "brachioradialis",
+        "name": "Плечелучевые мышцы",
+        "score": 1.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 29.33,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "adductors",
+        "name": "Приводящие бедра",
+        "score": 1.0,
+        "effort_score": 0.5,
+        "unknown_sets": 1,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.5,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 46.77,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "spinal_erectors",
+        "name": "Разгибатели спины",
+        "score": 1.0,
+        "effort_score": 0.25,
+        "unknown_sets": 3,
+        "primary_sets": 0,
+        "secondary_sets": 0,
+        "stabilizer_sets": 4,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.25,
+        "allocated_kg": 38.05,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "triceps",
+        "name": "Трицепсы",
+        "score": 1.0,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 2,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 48.0,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "hamstrings",
+        "name": "Задняя поверхность бедра",
+        "score": 0.5,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 0,
+        "stabilizer_sets": 2,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 14.67,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0
+      },
+      {
+        "muscle_id": "serratus",
+        "name": "Передние зубчатые",
+        "score": 0.5,
+        "effort_score": null,
+        "unknown_sets": 2,
+        "primary_sets": 0,
+        "secondary_sets": 0,
+        "stabilizer_sets": 2,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0,
+        "allocated_kg": 0.0,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0
+      }
+    ],
+    "workloads": [
+      {
+        "exercise_id": "ex-31",
+        "name": "Dumbbell squat",
+        "load_mode": "pair",
+        "sets": 2,
+        "reps": 22,
+        "seconds": 0,
+        "volume_kg": "304.00",
+        "assessments": [
+          {
+            "set_number": 1,
+            "weight": "6",
+            "reps": 12,
+            "seconds": 0,
+            "effort": "unknown",
+            "factor": null,
+            "source": "unknown"
+          },
+          {
+            "set_number": 2,
+            "weight": "8",
+            "reps": 10,
+            "seconds": 0,
+            "effort": "hard",
+            "factor": 1.0,
+            "source": "self_report"
+          }
+        ]
+      },
+      {
+        "exercise_id": "ex-25",
+        "name": "Bent-over dumbbell row",
+        "load_mode": "pair",
+        "sets": 2,
+        "reps": 22,
+        "seconds": 0,
+        "volume_kg": "352.00",
+        "assessments": [
+          {
+            "set_number": 1,
+            "weight": "8",
+            "reps": 12,
+            "seconds": 0,
+            "effort": "unknown",
+            "factor": null,
+            "source": "unknown"
+          },
+          {
+            "set_number": 2,
+            "weight": "8",
+            "reps": 10,
+            "seconds": 0,
+            "effort": "unknown",
+            "factor": null,
+            "source": "unknown"
+          }
+        ]
+      },
+      {
+        "exercise_id": "ex-17",
+        "name": "Dumbbell bench press",
+        "load_mode": "pair",
+        "sets": 2,
+        "reps": 22,
+        "seconds": 0,
+        "volume_kg": "264.00",
+        "assessments": [
+          {
+            "set_number": 1,
+            "weight": "6",
+            "reps": 12,
+            "seconds": 0,
+            "effort": "unknown",
+            "factor": null,
+            "source": "unknown"
+          },
+          {
+            "set_number": 2,
+            "weight": "6",
+            "reps": 10,
+            "seconds": 0,
+            "effort": "unknown",
+            "factor": null,
+            "source": "unknown"
+          }
+        ]
+      },
+      {
+        "exercise_id": "ex-41",
+        "name": "Forearm plank",
+        "load_mode": "bodyweight",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 55,
+        "volume_kg": "0.00",
+        "assessments": [
+          {
+            "set_number": 1,
+            "weight": "0",
+            "reps": 0,
+            "seconds": 30,
+            "effort": "unknown",
+            "factor": null,
+            "source": "unknown"
+          },
+          {
+            "set_number": 2,
+            "weight": "0",
+            "reps": 0,
+            "seconds": 25,
+            "effort": "unknown",
+            "factor": null,
+            "source": "unknown"
+          }
+        ]
+      }
+    ],
+    "dose_version": "relative-role-volume-v1",
+    "regions": [
+      {
+        "muscle_id": "region:Ноги",
+        "name": "Ноги",
+        "score": 3.0,
+        "allocated_kg": 154.97,
+        "modeled_kg_reps": 735.77,
+        "rep_sets": [
+          12,
+          10,
+          12,
+          10
+        ],
+        "hold_sets": [
+          30,
+          25
+        ],
+        "effort_score": 1.0,
+        "unknown_sets": 5,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 4,
+        "primary_effort": 1.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0
+      },
+      {
+        "muscle_id": "region:Ягодицы",
+        "name": "Ягодицы",
+        "score": 3.0,
+        "allocated_kg": 108.21,
+        "modeled_kg_reps": 495.41,
+        "rep_sets": [
+          12,
+          10,
+          12,
+          10
+        ],
+        "hold_sets": [
+          30,
+          25
+        ],
+        "effort_score": 1.0,
+        "unknown_sets": 5,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 4,
+        "primary_effort": 1.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0
+      },
+      {
+        "muscle_id": "region:Спина",
+        "name": "Спина",
+        "score": 3.0,
+        "allocated_kg": 208.72,
+        "modeled_kg_reps": 305.52,
+        "rep_sets": [
+          12,
+          10,
+          12,
+          10,
+          12,
+          10
+        ],
+        "hold_sets": [],
+        "effort_score": 0.25,
+        "unknown_sets": 5,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 4,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.25
+      },
+      {
+        "muscle_id": "region:Руки",
+        "name": "Руки",
+        "score": 2.5,
+        "allocated_kg": 198.05,
+        "modeled_kg_reps": 294.85,
+        "rep_sets": [
+          12,
+          10,
+          12,
+          10,
+          12,
+          10
+        ],
+        "hold_sets": [],
+        "effort_score": 0.25,
+        "unknown_sets": 5,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0,
+        "primary_sets": 0,
+        "secondary_sets": 4,
+        "stabilizer_sets": 2,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.25
+      },
+      {
+        "muscle_id": "region:Корпус",
+        "name": "Корпус",
+        "score": 3.0,
+        "allocated_kg": 38.05,
+        "modeled_kg_reps": 134.85,
+        "rep_sets": [
+          12,
+          10,
+          12,
+          10
+        ],
+        "hold_sets": [
+          30,
+          25
+        ],
+        "effort_score": 0.25,
+        "unknown_sets": 5,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 4,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.25
+      },
+      {
+        "muscle_id": "region:Плечи",
+        "name": "Плечи",
+        "score": 2.5,
+        "allocated_kg": 116.0,
+        "modeled_kg_reps": 116.0,
+        "rep_sets": [
+          12,
+          10,
+          12,
+          10
+        ],
+        "hold_sets": [
+          30,
+          25
+        ],
+        "effort_score": null,
+        "unknown_sets": 6,
+        "hold_seconds": 55,
+        "bodyweight_reps": 0,
+        "primary_sets": 0,
+        "secondary_sets": 4,
+        "stabilizer_sets": 2,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0
+      },
+      {
+        "muscle_id": "region:Грудь",
+        "name": "Грудь",
+        "score": 2.0,
+        "allocated_kg": 96.0,
+        "modeled_kg_reps": 96.0,
+        "rep_sets": [
+          12,
+          10
+        ],
+        "hold_sets": [],
+        "effort_score": null,
+        "unknown_sets": 2,
+        "hold_seconds": 0,
+        "bodyweight_reps": 0,
+        "primary_sets": 2,
+        "secondary_sets": 0,
+        "stabilizer_sets": 0,
+        "primary_effort": 0.0,
+        "secondary_effort": 0.0,
+        "stabilizer_effort": 0.0
+      }
+    ],
+    "region_version": "regions-v2",
+    "movement_totals": {
+      "rep_sets": [
+        12,
+        10,
+        12,
+        10,
+        12,
+        10
+      ],
+      "hold_sets": [
+        30,
+        25
+      ],
+      "external": 920.0,
+      "body": 1258.4,
+      "combined": 2178.4
+    },
+    "squat_sets": [
+      {
+        "set_number": 1,
+        "reps": 12,
+        "weight": "6",
+        "volume": 830.4,
+        "quads": 255.51
+      },
+      {
+        "set_number": 2,
+        "reps": 10,
+        "weight": "8",
+        "volume": 732.0,
+        "quads": 225.23
+      }
+    ],
+    "squat_source": "https://doi.org/10.3389/fspor.2026.1974999"
+  },
+  "region_names": {
+    "Спина": "Back",
+    "Корпус": "Core",
+    "Руки": "Arms",
+    "Ягодицы": "Glutes",
+    "Грудь": "Chest",
+    "Ноги": "Legs",
+    "Плечи": "Shoulders"
+  }
+}

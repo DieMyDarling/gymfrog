@@ -1,0 +1,40 @@
+{
+  "Грудь": [
+    "chest"
+  ],
+  "Спина": [
+    "lats",
+    "mid_back",
+    "upper_traps",
+    "lower_traps",
+    "spinal_erectors"
+  ],
+  "Плечи": [
+    "front_delts",
+    "side_delts",
+    "rear_delts",
+    "rotator_cuff",
+    "serratus"
+  ],
+  "Руки": [
+    "biceps",
+    "triceps",
+    "brachialis",
+    "brachioradialis",
+    "grip"
+  ],
+  "Корпус": [
+    "abs",
+    "iliopsoas"
+  ],
+  "Ягодицы": [
+    "glutes",
+    "hip_abductors"
+  ],
+  "Ноги": [
+    "quads",
+    "hamstrings",
+    "adductors",
+    "calves"
+  ]
+}
