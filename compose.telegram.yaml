@@ -1,0 +1,33 @@
+name: gymfrog-telegram
+x-telegram: &telegram
+  FITNESS_PREVIEW: "0"
+  FITNESS_BOT_TOKEN: ${FITNESS_BOT_TOKEN:?Set your BotFather token}
+  FITNESS_WEBHOOK_SECRET: ${FITNESS_WEBHOOK_SECRET:?Generate a webhook secret}
+  FITNESS_APP_URL: ${FITNESS_APP_URL:?Set the public HTTPS Mini App URL}
+  FITNESS_ALLOWED_USERS: ${FITNESS_ALLOWED_USERS:?Set numeric Telegram user IDs}
+  FITNESS_DATABASE_URL: postgresql+psycopg://gymfrog:${POSTGRES_PASSWORD:?Generate a hex database password}@db:5432/gymfrog
+services:
+  db:
+    extends: {file: compose.app.yaml, service: db}
+    restart: unless-stopped
+  migrate:
+    extends: {file: compose.app.yaml, service: migrate}
+  api:
+    extends: {file: compose.app.yaml, service: api}
+    environment: *telegram
+    restart: unless-stopped
+  worker:
+    extends: {file: compose.app.yaml, service: migrate}
+    environment: *telegram
+    command: ["python", "-m", "app.worker"]
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import time, os; assert time.time() - os.stat('/tmp/fitness-worker-heartbeat').st_mtime < 90"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+volumes:
+  database:

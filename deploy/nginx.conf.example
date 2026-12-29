@@ -1,0 +1,17 @@
+# Include inside the HTTPS server block of a host-based Nginx.
+location = /fitness/app { return 308 /fitness/app/; }
+location ^~ /fitness/app/ {
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_pass http://127.0.0.1:8128;
+}
+location ^~ /fitness/api/v1/ {
+    client_max_body_size 512k;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_pass http://127.0.0.1:8128;
+}
+location = /telegram/fitness {
+    client_max_body_size 512k;
+    proxy_pass http://127.0.0.1:8128;
+}

@@ -1,0 +1,43 @@
+import {t as uiText,language} from "./locale";
+import React,{useEffect,useState} from 'react';
+import {api,duration} from './api';
+import {Activity,BodyMass,Calories,Command,Effort,User,Workout} from './types';
+
+const activityNames:Record<Activity,string>={unknown:uiText("Не выбран — без оценки калорий"),strength:uiText("Силовая: несколько упражнений, 8–15 повторений"),strength_vigorous:uiText("Интенсивная силовая"),circuit:uiText("Умеренная круговая"),light:uiText("Лёгкая гимнастика: скручивания, планка"),bodyweight:uiText("Обычные упражнения с собственным весом")};
+export const effortName=(effort:Effort='unknown',timed=false)=>({unknown:uiText("Не оценено"),easy:timed?uiText("Легко, большой запас"):uiText("Легко · запас 5+ повторений"),moderate:timed?uiText("Умеренно, ещё мог удерживать"):uiText("Умеренно · запас 2–4"),hard:timed?uiText("Тяжело, близко к пределу техники"):uiText("Тяжело · запас 0–1"),breathing:uiText("Остановился из-за дыхания")}[effort]);
+export const kcal=(value:number|null|undefined)=>value==null?uiText("Не оценено"):value>0&&value<5?'<5':`≈${(Math.round(value/5)*5).toLocaleString(language)}`;
+
+export function ActivitySelect({value,onChange}:{value:Activity;onChange:(v:Activity)=>void}) {
+  return <label>{uiText("Тип тренировки для оценки калорий")}<select value={value} onChange={e=>onChange(e.target.value as Activity)}>{Object.entries(activityNames).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>;
+}
+
+export function EffortSelect({value,onChange,timed=false,label=uiText("Усилие подхода")}:{value:Effort;onChange:(v:Effort)=>void;timed?:boolean;label?:string}) {
+  return <label className="effort-select">{label}<select value={value} onChange={e=>onChange(e.target.value as Effort)}>{(['unknown','easy','moderate','hard','breathing'] as Effort[]).map(v=><option key={v} value={v}>{effortName(v,timed)}</option>)}</select></label>;
+}
+
+export function CalorieCard({value,forecast=false}:{value?:Calories;forecast?:boolean}) {
+  const reasons:Record<string,string>={body_mass:uiText("Добавь массу тела в настройках. Для уже начатой тренировки она не подставляется задним числом."),age_band:uiText("Для этой оценки в настройках нужно подтвердить возраст 19–59 лет. Другие возрастные группы пока не поддержаны."),activity:uiText("Выбери подходящий тип тренировки."),duration:uiText("Укажи длительность до 6 часов. Без неё калории не оцениваются."),no_work:uiText("Нет выполненных подходов.")};
+  return <section className="calorie-card" aria-label={forecast?uiText("Прогноз калорий"):uiText("Калории тренировки")}>
+    <h3>{forecast?uiText("Прогноз калорий"):uiText("Калории тренировки")}</h3><strong data-testid="active-kcal">{kcal(value?.active_kcal)}{value?.active_kcal!=null?uiText(" активных ккал"):''}</strong>
+    {value?.reason?<p className="hint">{reasons[value.reason]||uiText("Недостаточно данных для оценки.")}</p>:value?.active_kcal!=null?<p className="hint">{kcal(value.gross_kcal)}{uiText(" ккал всего · ")}{value.body_mass?.kg}{uiText(" кг на ")}{value.body_mass?.measured_on} · {duration(value.duration_seconds||0)}</p>:<p className="hint">{uiText("В этой записи нет исходных данных для оценки.")}</p>}
+    {value?.rest_method==='mifflin_st_jeor'&&<p>{uiText("Активные калории учитывают расход в покое по формуле Миффлина — Сан Жеора.")}</p>}
+    {value?.category&&<small>{value.category.name} · MET {value.category.met}</small>}
+    <details><summary>{uiText("Что означает эта оценка")}</summary><p>{uiText("Приблизительный расход за весь интервал тренировки по справочнику MET для взрослых 19–59 лет. Обычный отдых между подходами включён, явные паузы исключены. Активные калории — сверх условного уровня покоя; общий расход включает его.")}</p><p>{uiText("Вес гантелей не прибавляется к массе тела. Более тяжёлый подход сам по себе не меняет категорию MET. Темп и отдых должны соответствовать выбранному типу тренировки. Калории после занятия дополнительно не начисляются.")}</p>{value?.rest_method==='mifflin_st_jeor'&&<a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin–St Jeor · </a>}<a href="https://pacompendium.com/conditioning-exercise/" target="_blank" rel="noopener noreferrer">{uiText("Справочник активности")}</a> · <a href="https://pacompendium.com/corrected-mets/" target="_blank" rel="noopener noreferrer">{uiText("Ограничения метода")}</a></details>
+  </section>;
+}
+
+export function BodyMassSettings({user,onSaved}:{user:User;onSaved:(u:User)=>void}) {
+  const today=(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:user.timezone}).format(new Date());}catch{return new Date().toISOString().slice(0,10);}})();
+  const [weight,setWeight]=useState(''),[date,setDate]=useState(today),[busy,setBusy]=useState(false),[error,setError]=useState(''),[rows,setRows]=useState<BodyMass[]>([]);
+  const [retry,setRetry]=useState<{signature:string;operation_id:string}|null>(null);
+  useEffect(()=>{void api<BodyMass[]>('/body-mass').then(setRows).catch(()=>setError(uiText("Не удалось загрузить измерения")));},[]);
+  async function save(){setBusy(true);setError('');const payload={kg:weight,measured_on:date};const signature=JSON.stringify(payload);const operation_id=retry?.signature===signature?retry.operation_id:crypto.randomUUID();setRetry({signature,operation_id});try{const saved=await api<User>('/body-mass','POST',{...payload,operation_id});onSaved(saved);setRows(await api<BodyMass[]>('/body-mass'));setWeight('');setRetry(null);}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+  return <section className="program-card"><h2>{uiText("Масса тела")}</h2><p>{user.body_mass?`${user.body_mass.kg}${uiText(" кг · измерение ")}${user.body_mass.measured_on}`:uiText("Измерений пока нет")}</p><div className="measure-form"><label>{uiText("Новое измерение, кг")}<input type="number" min="20" max="400" step=".01" value={weight} onChange={e=>setWeight(e.target.value)}/></label><label>{uiText("Дата измерения")}<input type="date" value={date} max={today} onChange={e=>setDate(e.target.value)}/></label></div><button disabled={busy||!weight||!date||Number(weight)<20||Number(weight)>400} onClick={save}>{uiText("Сохранить массу тела")}</button>{error&&<p role="alert">{error}</p>}<p className="hint">{uiText("Новые значения применяются к следующим тренировкам. В начатых и завершённых записях сохраняется прежняя масса. Уточнение за ту же дату сохраняется новым измерением.")}</p>{rows.length>0&&<details><summary>{uiText("Последние измерения (")}{rows.length})</summary>{rows.map(r=><p key={r.id}>{r.measured_on} · {r.kg}{uiText(" кг")}</p>)}</details>}</section>;
+}
+
+export function FinishWorkout({workout,clock,disabled,onFinish,onClose}:{workout:Workout;clock:number;disabled:boolean;onFinish:(values:Partial<Command>)=>void;onClose:()=>void}) {
+  const [minutes,setMinutes]=useState(''),[activity,setActivity]=useState<Activity>(workout.analytics_context?.activity||'unknown');
+  const elapsed=Math.max(0,Math.floor((workout.paused_at??clock)-workout.started_at-workout.paused_seconds));
+  const corrected=minutes?Math.round(Number(minutes)*60):undefined;
+  return <div className="overlay" role="dialog" aria-modal="true" aria-label={uiText("Итог тренировки")}><section className="sheet"><h2>{uiText("Проверь итог")}</h2><p>{uiText("Таймер без пауз: ")}<strong>{duration(elapsed)}</strong>{uiText(". Обычный отдых между подходами входит в это время.")}</p><p className="hint">{uiText("Если отвлёкся и не включил паузу, укажи реальную длительность ниже. Закрытие Telegram само по себе не останавливает тренировку.")}</p><label>{uiText("Уточнить время без пауз, минуты")}<input type="number" min=".01" max={Math.min(360,elapsed/60)} step=".01" placeholder={uiText("Оставить время таймера")} value={minutes} onChange={e=>setMinutes(e.target.value)}/></label><ActivitySelect value={activity} onChange={setActivity}/><p className="hint">{uiText("Масса тела при старте: ")}{workout.analytics_context?.body_mass?`${workout.analytics_context.body_mass.kg}${uiText(" кг")}`:uiText("не указана — калории не оценим")}.</p>{corrected!==undefined&&(corrected<=0||corrected>elapsed)&&<p role="alert">{uiText("Укажи положительное время, не превышающее таймер.")}</p>}<button className="wide" disabled={disabled||corrected!==undefined&&(corrected<=0||corrected>elapsed||corrected>21600)} onClick={()=>onFinish({duration_confirmed:true,activity,...(corrected!==undefined?{duration_seconds:corrected}:{})})}>{uiText("Подтвердить и завершить")}</button><button className="text-btn" disabled={disabled} onClick={onClose}>{uiText("Вернуться к тренировке")}</button></section></div>;
+}

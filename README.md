@@ -1,25 +1,60 @@
 # GymFrog
 
+[![Bot and Mini App](https://github.com/DieMyDarling/gymfrog/actions/workflows/app.yml/badge.svg?branch=main)](https://github.com/DieMyDarling/gymfrog/actions/workflows/app.yml)
 [![Workout checks](https://github.com/DieMyDarling/gymfrog/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/DieMyDarling/gymfrog/actions/workflows/check.yml)
-![Python](https://img.shields.io/badge/Python-3.11%2B-345584)
-![Runtime](https://img.shields.io/badge/runtime-standard_library-27644a)
-![Catalog](https://img.shields.io/badge/exercises-36-704ca0)
+![Python](https://img.shields.io/badge/Python-3.11-345584)
+![React](https://img.shields.io/badge/React-19-27644a)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-704ca0)
 
-**How much of a dumbbell workout went to your legs?** GymFrog turns a log of completed sets into an interactive, offline report. Pick an exercise, switch between dumbbell volume and modeled volume, or inspect the role of each muscle in the JSON output.
+**A Telegram bot and Mini App for strength training.** Start a workout in chat, change your dumbbell weight in the Mini App and finish the next set from either screen. Both interfaces use the same workout, timers and history in PostgreSQL.
 
-[Watch the 18-second demo](docs/demo.mp4) · [Download three interactive reports](https://github.com/DieMyDarling/gymfrog/releases/download/v1.0.0/gymfrog-reports.zip) · [Engineering decisions](docs/decisions.md) · [По-русски](docs/README.ru.md)
+[Open GymFrog](https://t.me/GymFrogBot) · [Run your own bot](docs/self-hosting.md) · [По-русски](docs/README.ru.md) · [Download the project](https://github.com/DieMyDarling/gymfrog/releases/tag/v2.0.0)
 
-![The same workout with all sets selected, then squats, external load and a timed plank](docs/report.gif)
+## Try the Mini App
+
+With Docker Compose v2, run these commands from the repository root.
+
+```sh
+docker compose -f compose.app.yaml build api
+docker compose -f compose.app.yaml up -d --wait
+```
+
+Open [the Mini App on localhost](http://127.0.0.1:8128/fitness/app/). Use a fictional profile for this single-user preview. Choose a starter workout or build your own circuit, then start a set. [Connect Telegram with your own bot token and HTTPS domain](docs/self-hosting.md#run-your-own-telegram-bot).
+
+## Inside the project
+
+| Component | What it does |
+| --- | --- |
+| [Telegram bot](app/worker.py) · [Chat screens](app/chat_cards.py) | Handles private messages and inline buttons, serves exercise videos and updates the current workout card. |
+| [React Mini App](frontend/src/main.tsx) | Profile, workouts, circuit editor, set and rest timers, history and progress charts in English and Russian. |
+| [FastAPI](app/main.py) · [Domain logic](app/domain.py) | Validates Telegram login, records set results and coordinates updates between chat and the Mini App. |
+| [PostgreSQL](app/db.py) · [Migrations](migrations/versions) | Stores profiles, programs, session snapshots and the Telegram inbox and outbox. |
+| [Exercise catalog](app/catalog.py) · [Media](frontend/public/exercises) | 36 exercise videos with posters, technique notes and muscle roles. |
+| [Analysis](app/analytics.py) · [Offline tool](gymfrog) | Estimates training volume and energy, groups muscles and generates portable reports. |
+
+```mermaid
+flowchart LR
+    T[Telegram chat] -->|Webhook| A[FastAPI]
+    M[React Mini App] -->|Signed login and actions| A
+    A <--> D[(PostgreSQL)]
+    D <--> W[Telegram worker]
+    W -->|Cards and video| T
+    W --> G[Workout logic]
+    A --> G
+    G --> R[Volume and energy estimates]
+```
 
 ## Why I built it
 
-A pair of 6 kg dumbbells and twelve squats add up to 144 kg·reps. That accounts for the dumbbells. What happens to the body moving with them? And where do you put a 30-second plank?
+Changing dumbbells halfway through a workout should take a few taps. The first set should still show the weight I actually used. GymFrog stores the weight with each set and the body measurements with each session. A report groups rounds by exercise, keeps plank time in seconds and shows the distribution across seven muscle groups.
 
-I built GymFrog for a Telegram workout tracker where someone can change weights between sets and finish a session in a different interface. The report needs to explain which sets counted and where each number came from. This repository packages the analysis engine with a standalone report viewer. It runs on a laptop with Python alone.
+**My role** · I chose the exercises, designed the workout flow and specified how to handle changing weights, overlapping muscle groups and timed holds. I worked with coding agents to implement the bot, Mini App and analysis engine and turn those cases into regression tests.
 
-**My role** · I chose the exercises, shaped the workout flow and specified how the report should handle changing weights, overlapping muscle groups and timed holds. I worked with coding agents to implement the engine and turn those cases into regression tests.
+[Chat and app integration tests](tests/test_chat_workout.py) · [Mobile browser test](frontend/e2e/workout.spec.ts) · [Engineering decisions](docs/decisions.md)
 
-## Try it
+![Offline report showing all sets, then squats, external volume and a timed plank](docs/report.gif)
+
+## Run the offline report tool
 
 Download the [example bundle](https://github.com/DieMyDarling/gymfrog/releases/tag/v1.0.0), unpack it and open `full-body/report.html` in a browser. Or clone the repository and run the following from its root with Python 3.11+.
 
@@ -75,5 +110,3 @@ The 0.88 factor and muscle shares are **model assumptions**. The units describe 
 - [Exercise map](gymfrog/muscle_profiles.json) · 36 profiles, 24 muscles, source links and role assignments. [Seven reporting groups](gymfrog/report_regions.json).
 - [Regression tests](tests/test_engine.py) · Volume conservation, changed weights, one-sided work, missing data and embedded JSON.
 - [Release history](CHANGELOG.md) · [Asset and reuse terms](NOTICE.md)
-
-The live [GymFrog Telegram bot](https://t.me/GymFrogBot) also handles workout timers, profiles and history. This standalone edition covers the calculation and reporting part of that workflow. The examples are synthetic.

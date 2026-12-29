@@ -1,0 +1,20 @@
+import {t as uiText} from "../locale";
+import React,{useEffect,useRef,useState} from 'react';
+import {Estimate,Ex} from './data';
+import {Media as ExerciseMedia} from '../ExerciseMedia';
+import {ExerciseMuscles,MuscleResult} from '../MuscleLoad';
+import {CalorieCard} from '../Energy';
+
+const paths:Record<string,string>={back:'m14 6-6 6 6 6',arrow:'M5 12h14m-6-6 6 6-6 6',close:'m6 6 12 12M6 18 18 6',plus:'M12 5v14M5 12h14',minus:'M5 12h14',check:'m5 12 4 4L19 6',play:'m9 5 11 7-11 7Z',pause:'M8 5v14M16 5v14',edit:'m14 5 5 5M5 19l4-1L20 7l-3-3L6 15Z',clock:'M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',settings:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M9 3l-.5 3-2 1L4 6 2 10l2.5 2L2 14l2 4 2.5-1 2 1 .5 3h6l.5-3 2-1 2.5 1 2-4-2.5-2L22 10l-2-4-2.5 1-2-1-.5-3Z',search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',trash:'M3 6h18M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6M14 10v6',up:'m6 14 6-6 6 6',down:'m6 10 6 6 6-6',info:'M12 11v6M12 7v.1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',weight:'M3 8v8M6 5v14M6 12h12M18 5v14M21 8v8',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',bolt:'m13 2-9 12h7l-1 8 10-13h-8Z',repeat:'M4 8h13l-3-3M20 16H7l3 3M17 8l-3 3M7 16l3-3'};
+export function Icon({name,size=20}:{name:string;size?:number}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.arrow}/></svg>;}
+export function Brand(){return <span className="brand"><span className="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 15C1 3 15 1 15 11h2C17 1 31 3 26 15c9 13-29 16-20 0Z" fill="currentColor"/><circle cx="10" cy="9" r="2" fill="#c6ed8a"/><circle cx="22" cy="9" r="2" fill="#c6ed8a"/><path d="M10 20q6 5 12 0" fill="none" stroke="#c6ed8a" strokeWidth="1.7" strokeLinecap="round"/></svg></span>GYMFROG</span>;}
+export function Sheet({title,onClose,children,wide=false}:{title:string;onClose:()=>void;children:React.ReactNode;wide?:boolean}){
+ const ref=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{ref.current?.showModal();const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old;};},[]);
+ return <dialog ref={ref} className={'sheet '+(wide?'wide-sheet':'')} aria-label={title} onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===e.currentTarget)onClose();}}><div className="sheet-inner"><div className="sheet-handle"/><header className="sheet-header"><h2>{title}</h2><button className="icon-button" aria-label={uiText("Закрыть")} onClick={onClose}><Icon name="close"/></button></header>{children}</div></dialog>;
+}
+export function Thumb({ex}:{ex:Ex}){return <img className="thumb" src={ex.poster_url} alt="" loading="lazy" decoding="async"/>;}
+export function Media({ex}:{ex:Ex}){return <div className="stage-media"><ExerciseMedia exercise={ex} large/></div>;}
+export function Technique({ex,onClose}:{ex:Ex;onClose:()=>void}){return <Sheet title={ex.name} onClose={onClose}><Media ex={ex}/><p className="technique-text">{ex.description}</p><div className="equipment-label"><Icon name="weight" size={16}/>{ex.equipment}</div>{ex.archived&&<p className="hint">{uiText("Архивное упражнение из сохранённого комплекса.")}</p>}<ExerciseMuscles profile={ex.muscle_profile}/></Sheet>;}
+export function LoadPanel({estimate,exercises=[]}:{estimate:Estimate|null;exercises?:Ex[]}){if(!estimate)return <p className="hint">{uiText("В этой записи нет сохранённой оценки.")}</p>;return <div className="load-panel"><MuscleResult result={estimate.muscles} exercises={exercises}/><CalorieCard value={estimate.calories} forecast={estimate.muscles.planned}/></div>;}
+export function PageBar({title,onBack,children}:{title:string;onBack:()=>void;children?:React.ReactNode}){return <header className="page-bar"><button className="icon-button" aria-label={uiText("Назад")} onClick={onBack}><Icon name="back"/></button><span>{title}</span>{children||<span/>}</header>;}

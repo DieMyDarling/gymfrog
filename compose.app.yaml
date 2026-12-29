@@ -1,0 +1,48 @@
+name: gymfrog-preview
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile.app
+  image: ${COMPOSE_PROJECT_NAME}-app:local
+  environment: &database
+    FITNESS_DATABASE_URL: postgresql+psycopg://gymfrog:${POSTGRES_PASSWORD:-preview-local}@db:5432/gymfrog
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gymfrog
+      POSTGRES_USER: gymfrog
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-preview-local}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "gymfrog", "-d", "gymfrog"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *app
+    environment:
+      <<: *database
+      FITNESS_PREVIEW: "1"
+    ports: ["127.0.0.1:8128:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+volumes:
+  database:

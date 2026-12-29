@@ -32,7 +32,7 @@ On Docker Desktop for Windows run `docker compose run --build --rm gymfrog examp
 ## Verification
 
 ```sh
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p test_engine.py -v
 python -m gymfrog examples/full-body.json
 ```
 
